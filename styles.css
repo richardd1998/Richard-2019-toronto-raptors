@@ -1,0 +1,167 @@
+:root {
+    color-scheme: light dark;
+
+    --color-primary: #ce1141;
+    --color-secondary: #ffffff;
+    --color-accent: #753bbd;
+    --color-background: light-dark(#ce1141, #3e1275);
+    --color-surface: light-dark(#ffffff, #18181b);
+    --color-border: #753bbd;
+
+    --font-body: Arial, Helvetica, sans-serif;
+    --font-size-body: 1rem;
+    --font-size-heading: 2rem;
+
+    --space-small: 0.5rem;
+    --space-medium: 1rem;
+    --space-large: 2rem;
+    --space-extra-large: 3rem;
+
+    --radius-round: 0.5rem;
+}
+
+body {
+    background-color: var(--color-background);
+}
+
+#site-header {
+  position: relative;
+  background-color: var(--color-background, #ffffff);
+  border-bottom: 1px solid var(--color-border, #e0e0e0);
+  padding: var(--space-medium);
+}
+
+#site-header > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-large, 2rem);
+  max-width: 85rem;
+  height: 4rem;
+  margin-inline: auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  max-width: 12rem;
+  flex-shrink: 1;
+}
+
+.logo a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+.logo img {
+  display: block;
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-medium, 1rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#desktop-navigation a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  padding: 0.5rem;
+  font-size: 1.25rem
+}
+
+#desktop-navigation a:hover {
+  text-decoration: underline;
+}
+
+#desktop-navigation a[aria-current="page"] {
+    text-decoration: underline;
+}
+
+.mobile-menu {
+  display: none;
+  flex-shrink: 0;
+}
+
+.mobile-menu summary {
+  cursor: pointer;
+  padding: var(--space-small, 0.5rem);
+  color: var(--color-secondary);
+  font-weight: bold;
+  list-style: none;
+}
+
+.mobile-navigation {
+  width: 100%; /* Forces nav onto a new row */
+  padding-top: var(--space-medium);
+  margin-top: var(--space-small);
+  border-top: 1px solid var(--color-border);
+}
+
+.mobile-navigation ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-navigation li + li {
+  margin-top: var(--space-small, 0.5rem);
+}
+
+.mobile-navigation a {
+  display: block;
+  padding: var(--space-small, 0.5rem);
+  color: var(--color-secondary);
+  text-decoration: none;
+}
+
+.mobile-navigation a:hover {
+  text-decoration: underline;
+}
+
+
+@media (max-width: 48rem) {
+  #site-header > div {
+    height: auto;
+    min-height: 0rem;
+    flex-wrap: wrap;
+    gap: var(--space-medium, 1rem);
+  }
+
+  #desktop-navigation {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: contents;
+  }
+
+  img.logo{
+    height: auto;
+    width: auto;
+  }
+
+  .logo a {
+  display: flex;
+  align-items: center;
+}
+
+img.logo {
+  display: block;
+  max-width: 100%;
+  width: auto !important;
+  height: 1rem !important;
+  object-fit: contain;
+}
+}

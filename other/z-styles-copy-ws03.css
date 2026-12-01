@@ -1,0 +1,467 @@
+/* Reusable design decisions for this activity */
+:root {
+    /* Colours */
+    --color-primary: #004780;
+    --color-primary-dark: #00345e;
+    --color-text: #14253a;
+    --color-background: #edf2f7;
+    --color-surface: #ffffff;
+    --color-border: #cbd5e1;
+    --color-accent: #ffb53b;
+
+    /* Typography */
+    --font-body: Arial, Helvetica, sans-serif;
+    --font-size-body: 1rem;
+    --font-size-heading: 2rem;
+
+    /* Spacing */
+    --space-small: 0.5rem;
+    --space-medium: 1rem;
+    --space-large: 2rem;
+    --space-extra-large: 3rem;
+
+    /* Shape */
+    --radius-button: 0.5rem;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    margin: 0;
+}
+
+.site-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #d8e0e8;
+    padding: var(--space-medium, 1rem);
+}
+
+.header-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-medium, 1rem);
+    max-width: 85rem;
+    margin-inline: auto;
+}
+
+.site-name {
+    color: #004780;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.site-brand {
+    color: var(--color-primary, #004780);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-medium, 1rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.desktop-navigation a {
+    color: var(--color-primary, #004780);
+    text-decoration: none;
+    padding: 0.5rem;
+}
+
+.desktop-navigation a:hover {
+    text-decoration: underline;
+}
+
+.desktop-navigation a:focus-visible, 
+.site-brand:focus-visible {
+    outline: 3px solid #f37327;
+    outline-offset: 3px;
+}
+
+nav ul {
+    padding-left: 20px;
+}
+
+nav a {
+    color: #004780;
+}
+
+nav a:hover {
+    color: var(--color-accent);
+}
+
+main {
+    padding: 20px;
+}
+
+h1 {
+    color: #004780;
+}
+
+section {
+    margin-bottom: 32px;
+}
+
+.telephone {
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.hero {
+    background-color: var(--color-surface);
+    padding: var(--space-large);
+    border-radius: 12px;
+}
+
+.hero-content {
+    max-width: 42rem;
+}
+
+.hero-eyebrow {
+    color: #004780;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.cta {
+    display: inline-block;
+    padding: var(--space-small) var(--space-medium);
+    border: 2px solid #004780;
+    border-radius: var(--radius-button);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cta-primary {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.cta-secondary {
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+}
+
+.cta:hover {
+    text-decoration: underline;
+}
+
+.cta-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.cta:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
+}
+
+.hero-media {
+    margin-top: 1.5rem;
+}
+
+.hero-media img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.hero h1 {
+    color: var(--color-primary);
+    font-size: var(--font-size-heading);
+}
+
+.mobile-menu {
+    display: none;
+}
+
+@media (max-width: 48rem) {
+    .desktop-navigation {
+        display: none;
+    }
+    .mobile-menu {
+        display: block;
+    }
+}
+
+.mobile-menu summary {
+    cursor: pointer;
+    padding: var(--space-small, 0.5rem);
+    color: var(--color-primary, #004780);
+    font-weight: bold;
+}
+
+.mobile-navigation ul {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-small, 0.5rem) 0;
+}
+
+.mobile-navigation li + li {
+    margin-top: var(--space-small, 0.5rem);
+}
+
+.mobile-navigation a {
+    display: block;
+    padding: var(--space-small, 0.5rem);
+    color: var(--color-primary, #004780);
+    text-decoration: none;
+}
+
+.mobile-navigation a:hover {
+    text-decoration: underline;
+}
+
+.mobile-menu summary:focus-visible,
+.mobile-navigation a:focus-visible {
+    outline: 3px solid var(--color-primary, #004780);
+    outline-offset: 3px;
+}
+
+.features-section {
+    padding: 3rem 1rem;
+    background-color: var(--color-background, #edf2f7);
+}
+
+.feautures-inner {
+    max-width: 70rem;
+    margin-inline: auto;
+}
+
+.features-section h2 {
+    color: var(--color-primary, #004780);
+    margin-bottom: 0.5rem;
+}
+
+.feauteres-intro {
+    margin-bottom: 1.5rem;
+}
+
+.feature-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.feature-card {
+    flex: 1 1 15rem;
+    min-width: 0;
+    padding: 1.5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+}
+
+.feature-card h3 {
+    color: var(--color-primary, #004780);
+    margin-top: 0;
+}
+
+.resources-section {
+    padding: var(--space-large, 2rem) var(--space-medium, 1rem);
+    background-color: var(--color-background, #edf2f7);
+}
+
+.resources-inner {
+    max-width: 70rem;
+    margin-inline: auto;
+}
+
+.resources-section h2 {
+    color: var(--color-primary, #004780);
+    margin-top: 0;
+}
+
+.resources-intro {
+    margin-bottom: var(--space-large, 2rem);
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-medium, 1rem);
+}
+
+.resource-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    padding: var(--space-medium, 1rem);
+    min-width: 0;
+}
+
+.resource-card h3 {
+    color: var(--color-primary, #004780);
+    margin-top: 0;
+}
+
+.resource-card li {
+    margin-bottom: 0.4rem;
+}
+
+.resource-card dt {
+    font-weight: bold;
+    margin-top: 0.75rem;
+}
+
+.resource-card dd {
+    margin-left: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Apply this class to a wrapper that surrounds your page content. */
+.page-container {
+    width: min(100% - 2rem, 70rem);
+    margin-inline: auto;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-large, 2rem);
+    align-items: center;
+}
+
+@media (max-width: 48rem) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+    .hero {
+        padding-block: var(--space-medium, 1rem);
+    }
+
+    .hero h1 {
+        font-size: clamp(1.75rem, 6vw, 2.5rem);
+    }
+}
+
+.features-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-medium, 1rem);
+}
+
+.features-section > article {
+    flex: 1 1 15rem;
+    min-width: 0;
+}
+
+.resource-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-medium, 1rem);
+}
+
+/* WS03-10: Site footer and visible HTML sitemap */
+.site-footer {
+    margin-top: 2rem;
+    padding: 1.5rem 1rem;
+    background-color: var(--color-primary, #004780);
+    color: #ffffff;
+}
+
+.footer-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    max-width: 70rem;
+    margin-inline: auto;
+}
+
+.site-footer h2 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    margin-top: 0;
+}
+
+.footer-sitemap ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-sitemap li + li {
+    margin-top: 0.5rem;
+}
+
+.site-footer a {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.site-footer a:hover {
+    text-decoration-thickness: 0.15em;
+}
+
+.site-footer a:focus-visible {
+    outline: 3px solid #ffef00;
+    outline-offset: 4px;
+}
+
+.footer-bottom {
+    max-width: 70rem;
+    margin: 1rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 48rem) {
+    .footer-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.page-content {
+    max-width: 70rem;
+    margin-inline: auto;
+    padding: 2rem 1rem;
+}
+
+.page-content section {
+    margin-block: 2rem;
+}
+
+.page-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+}
+
+.page-links a[aria-current="page"] {
+    font-weight: bold;
+    text-decoration: none;
+}
