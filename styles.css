@@ -195,9 +195,8 @@ a.logo {
 
 #highlights-section {
   display: flex;
-
-  margin-left: 32px;
-  margin-right: 32px;
+  max-width: min(1440px, calc(100% - 64px));
+  margin-inline: auto;
   margin-top: 16px;
   margin-bottom: 16px;
   padding: 1rem;
@@ -259,7 +258,7 @@ a.logo {
   text-decoration: none;
 }
 
-.button :hover {
+.button a:hover {
   text-decoration: underline;
 }
 
