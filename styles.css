@@ -37,6 +37,12 @@ body {
   background-color: var(--color-background);
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 #site-header {
   position: relative;
   background-color: var(--color-background);
@@ -141,38 +147,16 @@ a.logo {
   text-decoration: underline;
 }
 
-@media (max-width: 64rem) {
-  #site-header > div {
-    min-height: 0;
-    flex-wrap: wrap;
-    gap: var(--space-medium, 1rem);
-  }
-
-  #title,
-  #desktop-navigation {
-    display: none;
-  }
-
-  .mobile-menu {
-    display: contents;
-  }
-
-  .logo img {
-    height: 1.5rem;
-    width: auto;
-  }
-}
-
 #hero {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 731px;
+  aspect-ratio: 1440 / 731;
   border-bottom: 1px solid var(--color-border);
 
   background-image: url("images/kawhi-shot.jpg");
-  background-size: cover;
+  background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
 }
@@ -195,28 +179,43 @@ a.logo {
 
 #highlights-section {
   display: flex;
-  max-width: min(1440px, calc(100% - 64px));
+  align-items: center;
+  max-width: min(1440px, calc(100% - 4rem));
   margin-inline: auto;
-  margin-top: 16px;
-  margin-bottom: 16px;
+  margin-block: 1rem;
   padding: 1rem;
+  gap: 1.5rem;
+}
+
+#highlights-section > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+#highlights-section img {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  margin-left: auto;
 }
 
 #roster-and-history {
-  justify-content: center;
-  margin-left: 32px;
-  margin-right: 32px;
   display: flex;
-  gap: 16px;
+  justify-content: center;
+  gap: 1rem;
+  max-width: min(1440px, calc(100% - 4rem));
+  margin-inline: auto;
 }
 
 #roster-and-history .feature-card {
-  width: min-content;
+  flex: 1 1 0; /* Allows cards to shrink equally without overflowing */
+  min-width: 0; /* Prevents flex items from refusing to shrink below content size */
+  display: flex;
+  flex-direction: column;
 }
 
 .feature-card {
   background-color: var(--color-surface);
-
   border: 1px solid var(--color-border);
   border-radius: var(--radius-round);
   padding: 1rem;
@@ -232,6 +231,8 @@ a.logo {
 }
 
 .feature-card img {
+  width: 100%; /* Scales dynamically with the card width */
+  height: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-round);
 }
@@ -243,27 +244,34 @@ a.logo {
   line-height: 2rem;
 }
 
+.feature-card ul {
+  margin-top: auto;
+}
+
 .button {
   background-color: var(--color-primary);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-round);
-  padding: 8px;
   text-align: center;
 }
 
-.button a {
+.button a,
+#hero a {
+  display: block;
+  padding: 0.5rem 1rem;
   font-family: var(--font-button);
   font-size: 2rem;
   color: var(--color-accent);
   text-decoration: none;
 }
 
-.button a:hover {
+.button a:hover,
+#hero a:hover {
   text-decoration: underline;
 }
 
 .button + .button {
-  margin-top: 16px;
+  margin-top: 1rem;
 }
 
 footer {
@@ -294,4 +302,122 @@ footer ul a {
 
 footer ul a:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 64rem) {
+  #site-header > div {
+    min-height: 0;
+    flex-wrap: wrap;
+    gap: var(--space-medium, 1rem);
+  }
+
+  #title,
+  #desktop-navigation {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: contents;
+  }
+
+  .logo img {
+    height: 1.5rem;
+    width: auto;
+  }
+
+  #hero {
+    padding: 1rem;
+  }
+
+  #highlights-section,
+  #roster-and-history {
+    flex-direction: column;
+    max-width: calc(100% - 2rem);
+  }
+
+  .feature-card {
+    padding: 0.75rem;
+  }
+
+  .feature-card h1 {
+    font-size: 1.75rem;
+  }
+
+  .feature-card p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* Shrink buttons on smaller screens */
+  .button a,
+  #hero a {
+    font-size: 1.25rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .button + .button {
+    margin-top: 0.75rem;
+  }
+
+  /* Unwrap the two inner divs on mobile so items can be reordered */
+  #highlights-section > div {
+    display: contents;
+  }
+
+  #highlights-section h1 {
+    order: 1;
+  }
+
+  #highlights-section img {
+    order: 2;
+    max-width: 100%;
+  }
+
+  #highlights-section p {
+    order: 3;
+    margin: 0; /* Keeps spacing controlled by the card's gap: 1rem */
+  }
+
+  #highlights-section ul {
+    order: 4;
+  }
+
+    #highlights-section {
+    flex-direction: column;
+    align-items: stretch; /* Overrides desktop align-items: center so children fill the card width */
+    width: calc(100% - 2rem);
+    max-width: calc(100% - 2rem);
+  }
+
+  #highlights-section > div {
+    display: contents;
+  }
+
+  #highlights-section h1,
+  #highlights-section p,
+  #highlights-section ul,
+  #highlights-section img {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #highlights-section h1 {
+    order: 1;
+  }
+
+  #highlights-section img {
+    order: 2;
+    width: 100%;
+    margin-left: 0; /* Resets desktop margin-left: auto */
+  }
+
+  #highlights-section p {
+    order: 3;
+    margin: 0;
+  }
+
+  #highlights-section ul {
+    order: 4;
+    width: 100%;
+  }
 }
